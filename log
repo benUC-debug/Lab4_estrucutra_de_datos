@@ -4,3 +4,15 @@ Sun May  3 10:39:58 PM UTC 2026:
  tests:  4|7
 total_score: 5/60
 91b0f4c
+Sun May  3 10:58:58 PM UTC 2026: 
+ treemap.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+Compilation failed
+In file included from test.c:4:
+treemap.c: In function ‘searchTreeMap’:
+treemap.c:64:20: error: ‘curent’ undeclared (first use in this function); did you mean ‘current’?
+   64 |             return curent->pair;
+      |                    ^~~~~~
+      |                    current
+treemap.c:64:20: note: each undeclared identifier is reported only once for each function it appears in
+c7778b3
