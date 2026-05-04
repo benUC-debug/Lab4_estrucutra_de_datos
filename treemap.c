@@ -183,10 +183,33 @@ void eraseTreeMap(TreeMap * tree, void* key){
 // Recuerde actualizar este puntero.
 
 Pair * firstTreeMap(TreeMap * tree) {
-    return NULL;
+    if(tree == NULL || tree->root == NULL) return NULL;
+    TreeNode * min = minimum(tree->root);
+    tree->current = min;
+    return min->pair;
 }
 
 Pair * nextTreeMap(TreeMap * tree) {
+    if(tree == NULL || tree->root == NULL) return NULL;
+    TreeNode * current = tree->current;
+    if(current->right != NULL){
+        current = minimum(current->right);
+        tree->current = current;
+        return current->pair;
+    }
+    else{
+        TreeNode * parent = current->parent;
+        while(parent != NULL && current == parent->right){
+            current = parent;
+            parent = parent->parent;
+        }
+        if(parent != NULL){
+            tree->current = parent;
+            return parent->pair;
+        }
+        
+    }
+        
     return NULL;
 }
 
