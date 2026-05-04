@@ -118,7 +118,7 @@ TreeNode * minimum(TreeNode * x){
     while(x->left != NULL){
         x = x->left;
     }
-    return NULL;
+    return x;
 }
 
 // 5.- Implemente la función void removeNode(TreeMap * tree, TreeNode* node). 
