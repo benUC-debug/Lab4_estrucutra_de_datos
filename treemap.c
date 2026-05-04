@@ -130,7 +130,42 @@ TreeNode * minimum(TreeNode * x){
 // Reemplace los datos (key,value) de node con los del nodo "minimum". Elimine el nodo minimum (para hacerlo puede usar la misma función removeNode).
 
 void removeNode(TreeMap * tree, TreeNode* node) {
-
+    if(node->left == NULL && node->right == NULL){
+       TreeNode * parent = node->parent; 
+       if(node == tree->root){
+           tree->root = NULL;
+       }
+       else if(node == parent->left){
+           parent->left = NULL;
+       } 
+       else{
+           parent->right = NULL;
+       } 
+       free(node->pair);
+       free(node); 
+    }
+    else if((node->left == NULL && node->right != NULL) || (node->left != NULL && node->right == NULL)){
+        TreeNode * parent = node->parent;
+        TreeNode * hijo = (node->left !=NULL) ? node->left : node ->right;
+        if(node == tree->root){
+            tree->root = hijo;
+        }
+        else if(node == parent->left){
+            parent->left = hijo;
+        }
+        else{
+            parent->right = hijo;
+        }
+        hijo->parent = parent;
+        free(node->pair);
+        free(node);
+    }
+    else{
+        TreeNode * min = minimum(node->right);
+        node->pair->key = min->pair->key;
+        node->pair->value = min->pair->value;
+        removeNode(tree,min);
+    }
 }
 
 void eraseTreeMap(TreeMap * tree, void* key){
