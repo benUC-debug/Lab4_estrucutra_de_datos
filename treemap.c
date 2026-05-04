@@ -81,8 +81,8 @@ Pair * searchTreeMap(TreeMap * tree, void* key) {
 void insertTreeMap(TreeMap * tree, void* key, void * value) {
     if(tree->root == NULL){
         TreeNode * new = createTreeNode(key,value);
-        tree->root == new;
-        tree->current == new;
+        tree->root = new;
+        tree->current = new;
         return;
     }
     TreeNode * aux = tree->root;
