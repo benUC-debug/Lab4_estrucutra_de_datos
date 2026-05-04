@@ -82,11 +82,11 @@ void insertTreeMap(TreeMap * tree, void* key, void * value) {
     if(tree->root == NULL){
         treeNode * new = createTreeNode(key,value);
         tree->root = new;
-        tree->curent = new;
+        tree->current = new;
         return;
     }
     TreeNode * aux = tree->root;
-    treeNode * parent = NULL;
+    TreeNode * parent = NULL;
     while(aux != NULL){
         parent = aux;
         if(is_equal(tree,key,aux->pair->key))return;
@@ -97,7 +97,7 @@ void insertTreeMap(TreeMap * tree, void* key, void * value) {
             aux = aux->right;
         }
     }
-    treeNode * new = createTreeNode(key,value);
+    TreeNode * new = createTreeNode(key,value);
     if(tree->lower_than(key,parent->pair->key)){
         parent->left = new;
     }
