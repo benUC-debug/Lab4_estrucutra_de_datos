@@ -112,3 +112,14 @@ Mon May  4 12:13:41 AM UTC 2026:
  tests:  13|5
 total_score: 25/60
 c85c17b
+Mon May  4 12:18:02 AM UTC 2026: 
+ treemap.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:4:
+treemap.c: In function ‘minimum’:
+treemap.c:118:11: error: suggest parentheses around assignment used as truth value [-Werror=parentheses]
+  118 |     while(x->left = NULL){
+      |           ^
+cc1: all warnings being treated as errors
+8ea57f9
