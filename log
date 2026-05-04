@@ -22,3 +22,53 @@ Sun May  3 10:59:11 PM UTC 2026:
  tests:  11|6
 total_score: 15/60
 56aed14
+Mon May  4 12:10:10 AM UTC 2026: 
+ treemap.c | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:4:
+treemap.c: In function ‘insertTreeMap’:
+treemap.c:83:9: error: unknown type name ‘treeNode’; did you mean ‘TreeNode’?
+   83 |         treeNode * new = createTreeNode(key,value);
+      |         ^~~~~~~~
+      |         TreeNode
+treemap.c:83:26: error: initialization of ‘int *’ from incompatible pointer type ‘TreeNode *’ [-Wincompatible-pointer-types]
+   83 |         treeNode * new = createTreeNode(key,value);
+      |                          ^~~~~~~~~~~~~~
+treemap.c:84:20: error: assignment to ‘TreeNode *’ from incompatible pointer type ‘int *’ [-Wincompatible-pointer-types]
+   84 |         tree->root = new;
+      |                    ^
+treemap.c:85:15: error: ‘TreeMap’ has no member named ‘curent’; did you mean ‘current’?
+   85 |         tree->curent = new;
+      |               ^~~~~~
+      |               current
+treemap.c:89:5: error: unknown type name ‘treeNode’; did you mean ‘TreeNode’?
+   89 |     treeNode * parent = NULL;
+      |     ^~~~~~~~
+      |     TreeNode
+treemap.c:91:16: error: assignment to ‘int *’ from incompatible pointer type ‘TreeNode *’ [-Wincompatible-pointer-types]
+   91 |         parent = aux;
+      |                ^
+treemap.c:100:5: error: unknown type name ‘treeNode’; did you mean ‘TreeNode’?
+  100 |     treeNode * new = createTreeNode(key,value);
+      |     ^~~~~~~~
+      |     TreeNode
+treemap.c:100:22: error: initialization of ‘int *’ from incompatible pointer type ‘TreeNode *’ [-Wincompatible-pointer-types]
+  100 |     treeNode * new = createTreeNode(key,value);
+      |                      ^~~~~~~~~~~~~~
+treemap.c:101:35: error: request for member ‘pair’ in something not a structure or union
+  101 |     if(tree->lower_than(key,parent->pair->key)){
+      |                                   ^~
+treemap.c:102:15: error: request for member ‘left’ in something not a structure or union
+  102 |         parent->left = new;
+      |               ^~
+treemap.c:105:15: error: request for member ‘right’ in something not a structure or union
+  105 |         parent->right = new;
+      |               ^~
+treemap.c:107:8: error: request for member ‘parent’ in something not a structure or union
+  107 |     new->parent = parent;
+      |        ^~
+treemap.c:108:19: error: assignment to ‘TreeNode *’ from incompatible pointer type ‘int *’ [-Wincompatible-pointer-types]
+  108 |     tree->current = new;
+      |                   ^
+321a4bc
